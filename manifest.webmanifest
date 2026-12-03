@@ -1,32 +1,60 @@
 {
- "name": "동반성장허브 · 함께걷는교회",
- "short_name": "동반성장",
- "description": "프놈펜 센속 도심형 자립 플랫폼 · 함께 성장하고 함께걷는교회",
- "lang": "ko",
- "start_url": "./index.html",
- "scope": "./",
- "display": "standalone",
- "orientation": "any",
- "background_color": "#0a1020",
- "theme_color": "#0a1020",
- "icons": [
-  {
-   "src": "icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ]
+  "name": "The Cafe — 스마트 카페하우스 | SCH Micro-Hub",
+  "short_name": "The Cafe",
+  "description": "기후변화와 AGI 시대형 자립형 스마트카페 하우스 빌리지",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1214",
+  "theme_color": "#0c1214",
+  "categories": [
+    "business",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "찾아오기 / Directions",
+      "url": "./#location",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "파트너십 문의 / Partnership",
+      "url": "./#partnership",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
 }

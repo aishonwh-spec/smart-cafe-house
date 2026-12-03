@@ -1,6 +1,52 @@
-const V="hub-v1",SHELL=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
-if(r.mode==="navigate"){e.respondWith(fetch(r).then(x=>{const c=x.clone();caches.open(V).then(k=>k.put("./index.html",c));return x}).catch(()=>caches.match("./index.html")));return}
-if(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.match(r).then(h=>{const n=fetch(r).then(x=>{if(x.ok||x.type==="opaque"){const c=x.clone();caches.open(V).then(k=>k.put(r,c))}return x}).catch(()=>h);return h||n}))}});
+/* The Cafe PWA service worker */
+const VERSION = 'v2';
+const CORE = 'core-' + VERSION, RUNTIME = 'rt-' + VERSION;
+const PRECACHE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-48.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CORE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CORE && k !== RUNTIME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (e) => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (!/^https?:$/.test(url.protocol)) return;
+  // Never cache Google Maps embed / telephony / external links
+  if (/(^|\.)google\.com$/.test(url.hostname) && url.pathname.indexOf('/maps') === 0) return;
+  if (req.destination === 'iframe') return;
+
+  // Pages: network first, fall back to cache (works offline)
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CORE).then((c) => c.put('index.html', copy));
+        return res;
+      }).catch(() => caches.match('index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // Static assets (same-origin and CDN fonts/scripts/images): stale-while-revalidate
+  e.respondWith(
+    caches.open(RUNTIME).then((cache) =>
+      cache.match(req).then((hit) => {
+        const net = fetch(req).then((res) => {
+          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+          return res;
+        }).catch(() => hit);
+        return hit || net;
+      })
+    )
+  );
+});
