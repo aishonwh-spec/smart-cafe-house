@@ -1,0 +1,32 @@
+{
+ "name": "동반성장허브 · 함께걷는교회",
+ "short_name": "동반성장",
+ "description": "프놈펜 센속 도심형 자립 플랫폼 · 함께 성장하고 함께걷는교회",
+ "lang": "ko",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0a1020",
+ "theme_color": "#0a1020",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
